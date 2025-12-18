@@ -1,0 +1,25 @@
+# 1. Nâng cấp lên phiên bản mới hơn (2.7.1 là bản rất ổn định)
+FROM apache/airflow:2.7.1
+
+# 2. Chuyển sang quyền root (đề phòng sau này cần cài gói hệ thống Linux)
+USER root
+
+# (Tùy chọn) Cập nhật và cài đặt các gói hệ thống cần thiết nếu sau này lỗi
+# RUN apt-get update \
+#   && apt-get install -y --no-install-recommends \
+#          build-essential \
+#   && apt-get autoremove -yqq --purge \
+#   && apt-get clean \
+#   && rm -rf /var/lib/apt/lists/*
+
+# 3. Chuyển lại về user 'airflow' để cài đặt thư viện Python
+USER airflow
+
+# 4. Copy và Cài đặt requirements
+COPY requirements.txt /requirements.txt
+
+# Nâng cấp pip để tránh lỗi phiên bản cũ
+RUN pip install --no-cache-dir --upgrade pip
+
+# Cài đặt các thư viện trong file requirements.txt
+RUN pip install --no-cache-dir -r /requirements.txt
