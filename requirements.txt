@@ -1,0 +1,15 @@
+# --- Core Libraries cho DAG ---
+requests>=2.31.0          # Để gọi API (Binance, CoinGecko, v.v.)
+kafka-python>=2.0.2       # Để gửi dữ liệu vào Kafka (Producer)
+
+# --- Data Processing (Hỗ trợ xử lý nếu cần) ---
+pandas>=2.0.0             # Hỗ trợ xử lý dữ liệu dạng bảng (nếu logic phức tạp hơn)
+numpy>=1.24.0
+
+# --- Database Drivers (Chuẩn bị cho kết nối sau này) ---
+cassandra-driver>=3.28.0  # Để Python kết nối trực tiếp với Cassandra (nếu cần check data)
+psycopg2-binary>=2.9.6    # Driver cho Postgres (Database nền của Airflow)
+
+# --- Các bản vá lỗi (Fix bugs từ project cũ) ---
+azure-storage-blob>=12.19.0 # Thư viện thường thiếu gây lỗi Spark/Hadoop dependency
+schedule

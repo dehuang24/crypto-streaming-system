@@ -1,0 +1,39 @@
+# Bỏ qua file biên dịch của Python (Rác)
+__pycache__/
+*.py[cod]
+
+# Bỏ qua các file môi trường chứa mật khẩu (CỰC KỲ QUAN TRỌNG)
+.env
+.DS_Store
+
+# Bỏ qua thư mục log (Để máy tính sạch sẽ)
+logs/# Bỏ qua file hệ thống
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+
+# Bỏ qua file môi trường ảo (nếu có)
+venv/
+env/
+.env
+
+# Bỏ qua dữ liệu của Docker (Nếu bạn lỡ mount ra ngoài)
+kafka_data/
+cassandra_data/
+grafana_storage/
+logs/
+checkpoint/
+
+# Bỏ qua các file checkpoint của Spark
+/tmp/
+spark-warehouse/
+spark/logs/
+
+# Bỏ qua data tạm thời của Spark/Cassandra (Do Docker tạo ra)
+checkpoint/
+data/
+
+# Bỏ qua thư mục máy ảo Python (Vì mình dùng Docker rồi)
+venv/
+env/
